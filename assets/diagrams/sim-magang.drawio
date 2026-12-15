@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T04:30:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="sim-magang-arch" name="SIM Magang Architecture">
+    <mxGraphModel dx="820" dy="460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="760" pageHeight="340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Outer Group: Sequential State Machine -->
+        <mxCell id="grp_fsm" value="Sequential Approval Chain (django-fsm-2 + PostgreSQL select_for_update)" style="rounded=1;whiteSpace=wrap;fillColor=#F8F7F4;strokeColor=#C9C4B8;fontColor=#5C5B55;fontFamily=Helvetica;fontSize=11;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="16" width="720" height="128" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_student" value="Student&#xa;Upload PDF + SHA-256" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C9C4B8;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="38" y="56" width="120" height="64" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_koor" value="1. Coordinator&#xa;Digital Review" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="184" y="56" width="114" height="64" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_kaprodi" value="2. Kaprodi&#xa;Program Review" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="324" y="56" width="114" height="64" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_sekjur" value="3. Sekjur&#xa;Dept. Review" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="464" y="56" width="114" height="64" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_kajur" value="4. Kajur&#xa;Final ACC &amp; Lock" style="rounded=1;whiteSpace=wrap;fillColor=#EFF4FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1D4ED8;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="604" y="56" width="118" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Bottom Infrastructure & Service Layer -->
+        <mxCell id="n_studio" value="Private PDF Review Studio&#xa;Vendored PDF.js v3.11.174&#xa;Canvas Overlay + Auth Stream" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C9C4B8;fontColor=#161614;fontFamily=Helvetica;fontSize=11;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="196" width="220" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_service" value="Service Layer &amp; Audit Guard&#xa;transaction.atomic() + Row Lock&#xa;Append-Only ApprovalEvent Log" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="270" y="196" width="220" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_letters" value="TU &amp; CDC Letter Issuance&#xa;Physical Sign-Off Verification&#xa;Manual Unique Letter Number" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C9C4B8;fontColor=#161614;fontFamily=Helvetica;fontSize=11;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="520" y="196" width="220" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_student" target="n_koor" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_koor" target="n_kaprodi" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_kaprodi" target="n_sekjur" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_sekjur" target="n_kajur" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="Annotations" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#484742;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#5C5B55;labelBackgroundColor=#FFFFFF;" edge="1" source="n_koor" target="n_studio" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="241" y="168"/>
+              <mxPoint x="130" y="168"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e6" value="State Guards" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.25;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;" edge="1" source="n_kaprodi" target="n_service" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="REVIEW_COMPLETED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#161614;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#161614;labelBackgroundColor=#FFFFFF;" edge="1" source="n_kajur" target="n_letters" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="663" y="168"/>
+              <mxPoint x="630" y="168"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C9C4B8;strokeWidth=1.25;endArrow=block;endFill=1;" edge="1" source="n_studio" target="n_service" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C9C4B8;strokeWidth=1.25;endArrow=block;endFill=1;" edge="1" source="n_service" target="n_letters" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
