@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -360,7 +360,7 @@
         });
       });
 
-      // Official draw.io viewer loader (fetches local .drawio XML sources then renders via viewer-static.min.js)
+      // Official draw.io viewer loader (in-page fullscreen lightbox, zero external tab bounce)
       var stages = Array.prototype.slice.call(document.querySelectorAll('[data-drawio-src]'));
       if (stages.length > 0) {
         Promise.all(stages.map(function (stage) {
@@ -380,7 +380,6 @@
                 nav: true,
                 resize: true,
                 center: true,
-                lightbox: 'open',
                 toolbar: 'zoom lightbox',
                 xml: xml
               }));
@@ -404,7 +403,7 @@
           };
           viewerScript.onerror = function () {
             stages.forEach(function (stage) {
-              if (!stage.querySelector('.geDiagramContainer')) {
+              if (!stage.querySelector('svg')) {
                 stage.innerHTML = '<p class="drawio-status drawio-status--error">draw.io viewer CDN unavailable. Download the .drawio source file below to open locally.</p>';
               }
             });
