@@ -322,7 +322,7 @@ button:disabled {
   border-radius: var(--radius-md);
   padding: 32px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 32px;
   align-items: start;
 }
@@ -422,7 +422,7 @@ button:disabled {
   background: var(--bg);
 }
 
-/* Interactive Preview Panel (Architecture + UI Screenshot Slot) */
+/* Interactive Preview Panel (draw.io Architecture + UI Screenshot Slot) */
 .showcase-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -462,7 +462,7 @@ button:disabled {
 }
 
 .panel-body {
-  padding: 18px;
+  padding: 16px;
   background: var(--surface);
 }
 
@@ -470,16 +470,67 @@ button:disabled {
   display: none;
 }
 
-.arch-wrap {
+/* draw.io Viewer Container */
+.drawio-stage {
   width: 100%;
+  min-height: 210px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
 }
 
-.arch-svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.drawio-stage .mxgraph,
+.drawio-stage .geDiagramContainer {
+  max-width: 100% !important;
+  margin: 0 auto;
+}
+
+.drawio-status {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.drawio-status--error {
+  color: #991b1b;
+}
+
+.panel-footer {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.panel-caption {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.diagram-source-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.diagram-source-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .preview-frame {
@@ -537,12 +588,6 @@ button:disabled {
   border-radius: 4px;
   color: var(--ink);
   word-break: break-all;
-}
-
-.panel-caption {
-  margin: 12px 0 0;
-  font-size: 12.5px;
-  color: var(--ink-muted);
 }
 
 /* Stack & Practices Section */
@@ -668,8 +713,9 @@ button:disabled {
     padding: 12px;
   }
 
-  .arch-svg {
-    min-width: 350px;
+  .drawio-stage {
+    min-height: 170px;
+    padding: 6px;
   }
 
   .nav-toggle {
