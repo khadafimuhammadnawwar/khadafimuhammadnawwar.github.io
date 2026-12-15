@@ -1,38 +1,468 @@
----
-layout : default
-title : Home
----
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <title>Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Nawwar Khadafi | Backend &amp; Data Systems Showcase</title>
+  <meta name="description" content="Selected backend systems, Django workflows, and financial data pipelines built by Muhammad Nawwar Khadafi at Politeknik Negeri Lhokseumawe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
 <body>
-     <div class="navbar"></div>   
-    </header>
-    <section class="home">
-        <div class="home-img">
-            <img src="assets/image/gam.jpg" alt="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">M. Nawwar Khadafi</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        id="nav-toggle"
+      >Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#stack">Stack &amp; Practices</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-kicker">Informatics Engineering @ Politeknik Negeri Lhokseumawe</p>
+          <h1>Backend Systems, Data Pipelines, and Academic Workflows.</h1>
+          <p class="hero-lead">
+            I design server-rendered web applications and automated financial reconciliation tools with Python, Django, and PostgreSQL. Source code for institutional and client systems stays private; this page documents their architecture and visual output.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View Project Showcase</a>
+            <a class="btn btn-secondary" href="https://github.com/khadafimuhammadnawwar" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/muhammadnawwarkhadafi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
 
-        <div class="home-content">
-            <h1>Hi, Nama saya <span class="last_name"> Muhammad Nawwar Khadafi</span></h1>
-            <p>Saya berasal dari aceh dan sekarang tinggal di Lhokseumawe. 
-                Saya adalah mahasiswa teknik informatika di politeknik negeri Lhokseumawe. 
-                Sekarang saya sedang menjalani kuliah di semester 2. Hobi saya adalah bermain badminton dan menonton film. 
-                Umur saya sekarang 19 tahun. Saya biasa dipanggil khadafi atau kadapp.</p>
-            
-            <div class="social-icons">
-                <a href=https://github.com/khadafimuhammadnawwar><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
-
-                <button class="button" onclick="myFunction()">Click Me</button>
-                <script src="/assets/js/script.js"></script>
-
+        <aside class="meta-card" aria-label="Profile overview">
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt>Name</dt>
+              <dd>Muhammad Nawwar Khadafi</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Location</dt>
+              <dd>Lhokseumawe, Aceh, Indonesia</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Primary Focus</dt>
+              <dd>Python 3.12+, Django, PostgreSQL, Data Pipelines</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Source Policy</dt>
+              <dd>Closed-source institutional &amp; client repos; walkthroughs available on request</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
     </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Selected Engineering Work</h2>
+          <p class="section-note">Switch between the system architecture diagram and UI screenshot preview on each project.</p>
+        </div>
+
+        <div class="case-list">
+          <!-- Project 01 -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-index">01</span>
+                <span class="visibility-tag">Private Source</span>
+              </div>
+              <h3>SIM Magang JTIK PNL</h3>
+              <p class="case-summary">
+                Academic internship management and digital proposal review system for the Department of Information and Computer Technology (JTIK), Politeknik Negeri Lhokseumawe.
+              </p>
+              <ul class="case-points">
+                <li><strong>4-Step Sequential Approval:</strong> Enforced Koordinator, Kaprodi, Sekjur, and Kajur chain via <code>django-fsm-2</code> inside isolated service modules.</li>
+                <li><strong>Concurrency &amp; Audit Safety:</strong> Atomic transitions with PostgreSQL <code>select_for_update()</code> row locks, SHA-256 document checksums, and append-only approval logs.</li>
+                <li><strong>Local PDF Review Studio:</strong> Browser-based annotation canvas powered by vendored Mozilla PDF.js v3.11.174 with private authenticated document streaming.</li>
+              </ul>
+              <ul class="stack-row" aria-label="SIM Magang technologies">
+                <li>Python 3.12</li>
+                <li>Django 6</li>
+                <li>PostgreSQL</li>
+                <li>HTMX</li>
+                <li>Alpine.js</li>
+                <li>Tailwind CSS</li>
+                <li>PDF.js</li>
+              </ul>
+            </div>
+
+            <div class="showcase-panel" data-tabs>
+              <div class="panel-tabs" role="tablist" aria-label="SIM Magang views">
+                <button type="button" class="panel-tab" role="tab" id="tab-sim-arch" aria-selected="true" aria-controls="panel-sim-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-sim-ui" aria-selected="false" aria-controls="panel-sim-ui" tabindex="-1">UI Preview</button>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-sim-arch" aria-labelledby="tab-sim-arch">
+                <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="SIM Magang 4-step approval and document flow diagram">
+                  <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
+                  <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="11">SEQUENTIAL STATE MACHINE (django-fsm-2 + select_for_update)</text>
+                  <rect x="24" y="54" width="90" height="44" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="69" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Koordinator</text>
+                  <text x="69" y="88" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9">Step 1</text>
+                  <path d="M114 76 L132 76" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="132,72 140,76 132,80" fill="#1D4ED8"/>
+
+                  <rect x="140" y="54" width="84" height="44" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="182" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Kaprodi</text>
+                  <text x="182" y="88" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9">Step 2</text>
+                  <path d="M224 76 L242 76" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="242,72 250,76 242,80" fill="#1D4ED8"/>
+
+                  <rect x="250" y="54" width="84" height="44" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="292" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Sekjur</text>
+                  <text x="292" y="88" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9">Step 3</text>
+                  <path d="M334 76 L352 76" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="352,72 360,76 352,80" fill="#1D4ED8"/>
+
+                  <rect x="360" y="54" width="76" height="44" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="398" y="73" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Kajur</text>
+                  <text x="398" y="88" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9">Final ACC</text>
+
+                  <path d="M398 98 L398 128 L230 128 L230 144" fill="none" stroke="#484742" stroke-width="1.5"/>
+                  <polygon points="226,144 230,152 234,144" fill="#484742"/>
+
+                  <rect x="24" y="152" width="194" height="58" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="38" y="173" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Private PDF Review Studio</text>
+                  <text x="38" y="191" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">PDF.js Canvas + SHA-256 Lock</text>
+
+                  <rect x="234" y="152" width="202" height="58" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="248" y="173" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">TU &amp; CDC Letter Issuance</text>
+                  <text x="248" y="191" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">Manual Letter No. + Audit Trail</text>
+                </svg>
+                <p class="panel-caption">All state changes pass through transactional service-layer guards with object-level RBAC.</p>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-sim-ui" aria-labelledby="tab-sim-ui" hidden>
+                <div class="preview-frame" data-preview-src="assets/image/showcase-sim-magang.png" data-preview-alt="SIM Magang JTIK PNL web interface screenshot">
+                  <div class="preview-placeholder">
+                    <p class="preview-placeholder-title">UI Screenshot Slot (Pending Upload)</p>
+                    <p class="preview-placeholder-text">Add a screenshot to this repository to display the live web interface automatically:</p>
+                    <code>assets/image/showcase-sim-magang.png</code>
+                  </div>
+                </div>
+                <p class="panel-caption">Visual preview only; source code remains private.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-index">02</span>
+                <span class="visibility-tag">Private Source</span>
+              </div>
+              <h3>LKPD Fixed Asset Pipeline</h3>
+              <p class="case-summary">
+                Automated extraction and reconciliation pipeline covering 7 fixed-asset accounts across 250+ BPK RI local government financial audit reports (2018-2023) for 23 regencies and cities in Aceh.
+              </p>
+              <ul class="case-points">
+                <li><strong>Multi-Tier Parsing:</strong> Spatial tabular extraction (Tier 1) paired with a raw regex fallback engine (Tier 2) for irregular scanned report layouts.</li>
+                <li><strong>Zero-Guessing Checksum Gate:</strong> Validates extracted totals against official balance sheet figures with a strict <code>Delta &lt;= Rp 1.00</code> tolerance.</li>
+                <li><strong>Golden Baseline Regression Tests:</strong> Guarded by automated <code>pytest</code> suites and a manual review queue whenever balance checks fail.</li>
+              </ul>
+              <ul class="stack-row" aria-label="LKPD pipeline technologies">
+                <li>Python 3.12</li>
+                <li>Pandas</li>
+                <li>OpenPyXL</li>
+                <li>Pytest</li>
+                <li>PEP 621 CLI</li>
+              </ul>
+            </div>
+
+            <div class="showcase-panel" data-tabs>
+              <div class="panel-tabs" role="tablist" aria-label="LKPD Pipeline views">
+                <button type="button" class="panel-tab" role="tab" id="tab-lkpd-arch" aria-selected="true" aria-controls="panel-lkpd-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-lkpd-ui" aria-selected="false" aria-controls="panel-lkpd-ui" tabindex="-1">Output Preview</button>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-lkpd-arch" aria-labelledby="tab-lkpd-arch">
+                <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="LKPD data ingestion, extraction, checksum validation, and audit queue diagram">
+                  <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
+                  <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="11">DETERMINISTIC AUDIT PIPELINE (250+ BPK RI PDFs)</text>
+
+                  <rect x="24" y="54" width="124" height="54" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="86" y="76" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">1. Ingestion</text>
+                  <text x="86" y="94" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">23 Kab/Kota Aceh</text>
+
+                  <path d="M148 81 L166 81" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="166,77 174,81 166,85" fill="#1D4ED8"/>
+
+                  <rect x="174" y="54" width="132" height="54" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="240" y="76" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">2. Extraction</text>
+                  <text x="240" y="94" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">Spatial + Regex</text>
+
+                  <path d="M306 81 L324 81" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="324,77 332,81 324,85" fill="#1D4ED8"/>
+
+                  <rect x="332" y="54" width="104" height="54" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="384" y="76" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">3. Checksum</text>
+                  <text x="384" y="94" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9.5">Delta &lt;= Rp 1</text>
+
+                  <path d="M362 108 L362 132 L124 132 L124 150" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="120,150 124,158 128,150" fill="#1D4ED8"/>
+                  <text x="190" y="126" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9.5">PASS</text>
+
+                  <path d="M406 108 L406 150" fill="none" stroke="#484742" stroke-width="1.5"/>
+                  <polygon points="402,150 406,158 410,150" fill="#484742"/>
+                  <text x="414" y="138" fill="#484742" font-family="IBM Plex Mono, monospace" font-size="9.5">FAIL</text>
+
+                  <rect x="24" y="158" width="198" height="52" rx="6" fill="#FFFFFF" stroke="#1D4ED8"/>
+                  <text x="123" y="179" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Golden Baseline Output</text>
+                  <text x="123" y="196" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">Verified via Pytest Suite</text>
+
+                  <rect x="244" y="158" width="192" height="52" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="340" y="179" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Manual Audit Queue</text>
+                  <text x="340" y="196" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">Flagged for Human Review</text>
+                </svg>
+                <p class="panel-caption">Rejects speculative rounding by routing any discrepancy above Rp 1.00 to human review.</p>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-lkpd-ui" aria-labelledby="tab-lkpd-ui" hidden>
+                <div class="preview-frame" data-preview-src="assets/image/showcase-lkpd.png" data-preview-alt="LKPD Fixed Asset Pipeline CLI and spreadsheet reconciliation output">
+                  <div class="preview-placeholder">
+                    <p class="preview-placeholder-title">Output Screenshot Slot (Pending Upload)</p>
+                    <p class="preview-placeholder-text">Add a sanitized CLI run or reconciled table screenshot to display automatically:</p>
+                    <code>assets/image/showcase-lkpd.png</code>
+                  </div>
+                </div>
+                <p class="panel-caption">Redacted sample output only; institutional audit datasets remain private.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-index">03</span>
+                <span class="visibility-tag">Private Source</span>
+              </div>
+              <h3>Hybrid E-Learning Platform</h3>
+              <p class="case-summary">
+                Online course platform supporting dual-currency checkout, automated Discord community role provisioning, and adaptive HLS video delivery.
+              </p>
+              <ul class="case-points">
+                <li><strong>Dual Payment Gateways:</strong> Handles IDR transactions via Midtrans Snap and USD checkouts via Lemon Squeezy with HMAC webhook signature checks and replay guards.</li>
+                <li><strong>Discord API v10 Sync:</strong> Automatically assigns paid membership roles on checkout confirmation without manual admin steps.</li>
+                <li><strong>Modular Media Pipeline:</strong> Asynchronous Cloudinary uploads with HLS (<code>.m3u8</code>) streaming and curriculum paywalls via CloudPDF.</li>
+              </ul>
+              <ul class="stack-row" aria-label="E-Learning platform technologies">
+                <li>Python 3.12</li>
+                <li>Django 5</li>
+                <li>PostgreSQL</li>
+                <li>Midtrans Snap</li>
+                <li>Lemon Squeezy</li>
+                <li>Discord API v10</li>
+                <li>Cloudinary</li>
+              </ul>
+            </div>
+
+            <div class="showcase-panel" data-tabs>
+              <div class="panel-tabs" role="tablist" aria-label="E-Learning Platform views">
+                <button type="button" class="panel-tab" role="tab" id="tab-el-arch" aria-selected="true" aria-controls="panel-el-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-el-ui" aria-selected="false" aria-controls="panel-el-ui" tabindex="-1">UI Preview</button>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-el-arch" aria-labelledby="tab-el-arch">
+                <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="Hybrid E-Learning payment webhook and Discord sync architecture diagram">
+                  <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
+                  <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="11">DUAL-CURRENCY CHECKOUT &amp; PROVISIONING FLOW</text>
+
+                  <rect x="24" y="54" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="88" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Midtrans Snap</text>
+                  <text x="88" y="88" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9">IDR (QRIS / VA)</text>
+
+                  <rect x="24" y="114" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="88" y="133" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Lemon Squeezy</text>
+                  <text x="88" y="148" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9">USD (Card / PayPal)</text>
+
+                  <path d="M152 76 L178 76 L178 106 L194 106" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <path d="M152 136 L178 136 L178 106" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <polygon points="194,102 202,106 194,110" fill="#1D4ED8"/>
+
+                  <rect x="202" y="74" width="114" height="64" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                  <text x="259" y="98" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Webhook Gate</text>
+                  <text x="259" y="114" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9">HMAC Verify</text>
+                  <text x="259" y="127" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9">core/services.py</text>
+
+                  <path d="M316 106 L332 106 L332 76 L340 76" fill="none" stroke="#484742" stroke-width="1.5"/>
+                  <polygon points="340,72 348,76 340,80" fill="#484742"/>
+                  <path d="M332 106 L332 136 L340 136" fill="none" stroke="#484742" stroke-width="1.5"/>
+                  <polygon points="340,132 348,136 340,140" fill="#484742"/>
+
+                  <rect x="348" y="54" width="88" height="44" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="392" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Course Access</text>
+                  <text x="392" y="88" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="8.5">HLS + CloudPDF</text>
+
+                  <rect x="348" y="114" width="88" height="44" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
+                  <text x="392" y="133" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">Discord Sync</text>
+                  <text x="392" y="148" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="8.5">REST API v10</text>
+
+                  <rect x="24" y="176" width="412" height="34" rx="6" fill="#FFFFFF" stroke="#E4E1D8"/>
+                  <text x="230" y="197" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Idempotent transaction service prevents duplicate enrollment on webhook retries</text>
+                </svg>
+                <p class="panel-caption">Decoupled billing and membership services handle both regional and global payments cleanly.</p>
+              </div>
+              <div class="panel-body" role="tabpanel" id="panel-el-ui" aria-labelledby="tab-el-ui" hidden>
+                <div class="preview-frame" data-preview-src="assets/image/showcase-elearning.png" data-preview-alt="Hybrid E-Learning Platform web interface screenshot">
+                  <div class="preview-placeholder">
+                    <p class="preview-placeholder-title">UI Screenshot Slot (Pending Upload)</p>
+                    <p class="preview-placeholder-text">Add a screenshot to this repository to display the live web interface automatically:</p>
+                    <code>assets/image/showcase-elearning.png</code>
+                  </div>
+                </div>
+                <p class="panel-caption">Visual preview only; commercial source code remains private.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="wrap">
+        <div class="section-header">
+          <h2>Stack &amp; Engineering Practices</h2>
+          <p class="section-note">Tools used across active systems and the baseline rules applied during development.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="info-block">
+            <h3>Core Technologies</h3>
+            <ul class="spec-list">
+              <li>
+                <strong>Backend &amp; Data Processing</strong>
+                Python 3.12+, Django 5/6, PostgreSQL, Pandas, OpenPyXL, C/C++
+              </li>
+              <li>
+                <strong>Server-Rendered Interfaces</strong>
+                Django Templates, HTMX, Alpine.js, Tailwind CSS, Mozilla PDF.js
+              </li>
+              <li>
+                <strong>Testing &amp; Workflow</strong>
+                Pytest, Django TestCase, Git (Conventional Commits), Linux / Bash
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h3>How I Build</h3>
+            <ul class="spec-list">
+              <li>
+                <strong>Thin Views &amp; Isolated Services</strong>
+                Business rules and state transitions stay in dedicated service modules rather than views or models.
+              </li>
+              <li>
+                <strong>Concurrency &amp; Data Integrity</strong>
+                Atomic database transactions, explicit row locking, strict input validation, and object-level permission checks.
+              </li>
+              <li>
+                <strong>Verifiable Outputs</strong>
+                Automated tests for valid and illegal state transitions, plus hard checksum gates on financial extraction pipelines.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">Muhammad Nawwar Khadafi · Politeknik Negeri Lhokseumawe</p>
+      <div class="footer-links">
+        <a href="https://github.com/khadafimuhammadnawwar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammadnawwarkhadafi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="blog.html">Blog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile navigation toggle
+      var navToggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (navToggle && nav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            nav.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Accessible tablists for Architecture / UI Preview panels
+      document.querySelectorAll('[data-tabs]').forEach(function (container) {
+        var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
+        function activateTab(targetTab) {
+          tabs.forEach(function (tab) {
+            var selected = tab === targetTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            var panelId = tab.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) {
+              panel.hidden = !selected;
+            }
+          });
+        }
+
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('click', function () {
+            activateTab(tab);
+          });
+          tab.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+              event.preventDefault();
+              var nextIndex = event.key === 'ArrowRight'
+                ? (index + 1) % tabs.length
+                : (index - 1 + tabs.length) % tabs.length;
+              tabs[nextIndex].focus();
+              activateTab(tabs[nextIndex]);
+            }
+          });
+        });
+      });
+
+      // Progressive UI screenshot loader: renders image automatically once uploaded to assets/image/
+      document.querySelectorAll('[data-preview-src]').forEach(function (frame) {
+        var src = frame.getAttribute('data-preview-src');
+        var alt = frame.getAttribute('data-preview-alt') || 'Project UI preview';
+        if (!src) return;
+        var probe = new Image();
+        probe.onload = function () {
+          frame.innerHTML = '';
+          frame.classList.add('has-image');
+          probe.className = 'preview-img';
+          probe.alt = alt;
+          probe.width = probe.naturalWidth;
+          probe.height = probe.naturalHeight;
+          frame.appendChild(probe);
+        };
+        probe.src = src;
+      });
+    })();
+  </script>
 </body>
 </html>
