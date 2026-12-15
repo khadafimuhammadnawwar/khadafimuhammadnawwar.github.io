@@ -75,7 +75,7 @@
       <div class="wrap">
         <div class="section-header">
           <h2>Selected Engineering Work</h2>
-          <p class="section-note">Switch between the system architecture diagram and UI screenshot preview on each project.</p>
+          <p class="section-note">Interactive draw.io architecture diagrams (hover or click to zoom/fullscreen) paired with UI preview slots.</p>
         </div>
 
         <div class="case-list">
@@ -108,49 +108,17 @@
 
             <div class="showcase-panel" data-tabs>
               <div class="panel-tabs" role="tablist" aria-label="SIM Magang views">
-                <button type="button" class="panel-tab" role="tab" id="tab-sim-arch" aria-selected="true" aria-controls="panel-sim-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-sim-arch" aria-selected="true" aria-controls="panel-sim-arch">Architecture (draw.io)</button>
                 <button type="button" class="panel-tab" role="tab" id="tab-sim-ui" aria-selected="false" aria-controls="panel-sim-ui" tabindex="-1">UI Preview</button>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-sim-arch" aria-labelledby="tab-sim-arch">
-                <div class="arch-wrap">
-                  <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="SIM Magang 4-step approval and document flow diagram">
-                    <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
-                    <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10.5">SEQUENTIAL STATE MACHINE (django-fsm-2)</text>
-                    <rect x="24" y="54" width="90" height="46" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="69" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Koordinator</text>
-                    <text x="69" y="90" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Step 1</text>
-                    <path d="M114 77 L132 77" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="132,73 140,77 132,81" fill="#1D4ED8"/>
-
-                    <rect x="140" y="54" width="84" height="46" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="182" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Kaprodi</text>
-                    <text x="182" y="90" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Step 2</text>
-                    <path d="M224 77 L242 77" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="242,73 250,77 242,81" fill="#1D4ED8"/>
-
-                    <rect x="250" y="54" width="84" height="46" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="292" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Sekjur</text>
-                    <text x="292" y="90" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Step 3</text>
-                    <path d="M334 77 L352 77" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="352,73 360,77 352,81" fill="#1D4ED8"/>
-
-                    <rect x="360" y="54" width="76" height="46" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="398" y="73" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Kajur</text>
-                    <text x="398" y="90" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="10">Final ACC</text>
-
-                    <path d="M398 100 L398 128 L230 128 L230 144" fill="none" stroke="#484742" stroke-width="1.5"/>
-                    <polygon points="226,144 230,152 234,144" fill="#484742"/>
-
-                    <rect x="24" y="152" width="194" height="58" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="38" y="174" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Private PDF Review Studio</text>
-                    <text x="38" y="193" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">PDF.js Canvas + SHA-256</text>
-
-                    <rect x="234" y="152" width="202" height="58" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="248" y="174" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">TU &amp; CDC Letter Issuance</text>
-                    <text x="248" y="193" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Manual Letter No. + Audit</text>
-                  </svg>
+                <div class="drawio-stage" data-drawio-src="assets/diagrams/sim-magang.drawio" aria-label="SIM Magang draw.io architecture diagram">
+                  <p class="drawio-status">Loading draw.io diagram...</p>
                 </div>
-                <p class="panel-caption">All state changes pass through transactional service-layer guards with object-level RBAC.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Click diagram for fullscreen zoom in draw.io lightbox.</p>
+                  <a class="diagram-source-link" href="assets/diagrams/sim-magang.drawio" download>Download .drawio</a>
+                </div>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-sim-ui" aria-labelledby="tab-sim-ui" hidden>
                 <!-- Set data-preview-ready="true" after uploading assets/image/showcase-sim-magang.png -->
@@ -161,7 +129,9 @@
                     <code>assets/image/showcase-sim-magang.png</code>
                   </div>
                 </div>
-                <p class="panel-caption">Visual preview only; source code remains private.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Visual preview only; source code remains private.</p>
+                </div>
               </div>
             </div>
           </article>
@@ -193,51 +163,17 @@
 
             <div class="showcase-panel" data-tabs>
               <div class="panel-tabs" role="tablist" aria-label="LKPD Pipeline views">
-                <button type="button" class="panel-tab" role="tab" id="tab-lkpd-arch" aria-selected="true" aria-controls="panel-lkpd-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-lkpd-arch" aria-selected="true" aria-controls="panel-lkpd-arch">Architecture (draw.io)</button>
                 <button type="button" class="panel-tab" role="tab" id="tab-lkpd-ui" aria-selected="false" aria-controls="panel-lkpd-ui" tabindex="-1">Output Preview</button>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-lkpd-arch" aria-labelledby="tab-lkpd-arch">
-                <div class="arch-wrap">
-                  <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="LKPD data ingestion, extraction, checksum validation, and audit queue diagram">
-                    <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
-                    <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10.5">DETERMINISTIC AUDIT PIPELINE (250+ PDFs)</text>
-
-                    <rect x="24" y="54" width="124" height="54" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="86" y="76" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">1. Ingestion</text>
-                    <text x="86" y="95" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">23 Kab/Kota</text>
-
-                    <path d="M148 81 L166 81" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="166,77 174,81 166,85" fill="#1D4ED8"/>
-
-                    <rect x="174" y="54" width="132" height="54" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="240" y="76" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">2. Extraction</text>
-                    <text x="240" y="95" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Spatial + Regex</text>
-
-                    <path d="M306 81 L324 81" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="324,77 332,81 324,85" fill="#1D4ED8"/>
-
-                    <rect x="332" y="54" width="104" height="54" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="384" y="76" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">3. Checksum</text>
-                    <text x="384" y="95" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="10">Delta &lt;= Rp 1</text>
-
-                    <path d="M362 108 L362 132 L124 132 L124 150" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="120,150 124,158 128,150" fill="#1D4ED8"/>
-                    <text x="190" y="126" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="10">PASS</text>
-
-                    <path d="M406 108 L406 150" fill="none" stroke="#484742" stroke-width="1.5"/>
-                    <polygon points="402,150 406,158 410,150" fill="#484742"/>
-                    <text x="414" y="138" fill="#484742" font-family="IBM Plex Mono, monospace" font-size="10">FAIL</text>
-
-                    <rect x="24" y="158" width="198" height="52" rx="6" fill="#FFFFFF" stroke="#1D4ED8"/>
-                    <text x="123" y="179" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Golden Baseline Output</text>
-                    <text x="123" y="197" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Verified via Pytest</text>
-
-                    <rect x="244" y="158" width="192" height="52" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="340" y="179" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Manual Audit Queue</text>
-                    <text x="340" y="197" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Human Audit Review</text>
-                  </svg>
+                <div class="drawio-stage" data-drawio-src="assets/diagrams/lkpd-pipeline.drawio" aria-label="LKPD Pipeline draw.io architecture diagram">
+                  <p class="drawio-status">Loading draw.io diagram...</p>
                 </div>
-                <p class="panel-caption">Rejects speculative rounding by routing any discrepancy above Rp 1.00 to human review.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Click diagram for fullscreen zoom in draw.io lightbox.</p>
+                  <a class="diagram-source-link" href="assets/diagrams/lkpd-pipeline.drawio" download>Download .drawio</a>
+                </div>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-lkpd-ui" aria-labelledby="tab-lkpd-ui" hidden>
                 <!-- Set data-preview-ready="true" after uploading assets/image/showcase-lkpd.png -->
@@ -248,7 +184,9 @@
                     <code>assets/image/showcase-lkpd.png</code>
                   </div>
                 </div>
-                <p class="panel-caption">Redacted sample output only; institutional audit datasets remain private.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Redacted sample output only; institutional audit datasets remain private.</p>
+                </div>
               </div>
             </div>
           </article>
@@ -282,50 +220,17 @@
 
             <div class="showcase-panel" data-tabs>
               <div class="panel-tabs" role="tablist" aria-label="E-Learning Platform views">
-                <button type="button" class="panel-tab" role="tab" id="tab-el-arch" aria-selected="true" aria-controls="panel-el-arch">Architecture</button>
+                <button type="button" class="panel-tab" role="tab" id="tab-el-arch" aria-selected="true" aria-controls="panel-el-arch">Architecture (draw.io)</button>
                 <button type="button" class="panel-tab" role="tab" id="tab-el-ui" aria-selected="false" aria-controls="panel-el-ui" tabindex="-1">UI Preview</button>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-el-arch" aria-labelledby="tab-el-arch">
-                <div class="arch-wrap">
-                  <svg class="arch-svg" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="Hybrid E-Learning payment webhook and Discord sync architecture diagram">
-                    <rect x="8" y="12" width="444" height="216" rx="8" fill="#F8F7F4" stroke="#E4E1D8"/>
-                    <text x="24" y="36" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10.5">DUAL-CURRENCY CHECKOUT &amp; PROVISIONING</text>
-
-                    <rect x="24" y="54" width="126" height="46" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="87" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Midtrans Snap</text>
-                    <text x="87" y="90" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">IDR (QRIS / VA)</text>
-
-                    <rect x="24" y="114" width="126" height="46" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="87" y="133" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Lemon Squeezy</text>
-                    <text x="87" y="150" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">USD (Card/PayPal)</text>
-
-                    <path d="M150 77 L176 77 L176 107 L192 107" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <path d="M150 137 L176 137 L176 107" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <polygon points="192,103 200,107 192,111" fill="#1D4ED8"/>
-
-                    <rect x="200" y="74" width="114" height="66" rx="6" fill="#EFF4FF" stroke="#1D4ED8" stroke-width="1.5"/>
-                    <text x="257" y="98" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Webhook Gate</text>
-                    <text x="257" y="115" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="10">HMAC Verify</text>
-                    <text x="257" y="130" text-anchor="middle" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="9.5">core/services.py</text>
-
-                    <path d="M314 107 L328 107 L328 77 L336 77" fill="none" stroke="#484742" stroke-width="1.5"/>
-                    <polygon points="336,73 344,77 336,81" fill="#484742"/>
-                    <path d="M328 107 L328 137 L336 137" fill="none" stroke="#484742" stroke-width="1.5"/>
-                    <polygon points="336,133 344,137 336,141" fill="#484742"/>
-
-                    <rect x="344" y="54" width="92" height="46" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="390" y="73" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Course Access</text>
-                    <text x="390" y="90" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="9.5">HLS + CloudPDF</text>
-
-                    <rect x="344" y="114" width="92" height="46" rx="6" fill="#FFFFFF" stroke="#C9C4B8"/>
-                    <text x="390" y="133" text-anchor="middle" fill="#161614" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Discord Sync</text>
-                    <text x="390" y="150" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">REST API v10</text>
-
-                    <rect x="24" y="176" width="412" height="34" rx="6" fill="#FFFFFF" stroke="#E4E1D8"/>
-                    <text x="230" y="197" text-anchor="middle" fill="#5C5B55" font-family="IBM Plex Mono, monospace" font-size="10">Idempotent webhook service prevents duplicate enrollment</text>
-                  </svg>
+                <div class="drawio-stage" data-drawio-src="assets/diagrams/elearning-platform.drawio" aria-label="Hybrid E-Learning draw.io architecture diagram">
+                  <p class="drawio-status">Loading draw.io diagram...</p>
                 </div>
-                <p class="panel-caption">Decoupled billing and membership services handle both regional and global payments cleanly.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Click diagram for fullscreen zoom in draw.io lightbox.</p>
+                  <a class="diagram-source-link" href="assets/diagrams/elearning-platform.drawio" download>Download .drawio</a>
+                </div>
               </div>
               <div class="panel-body" role="tabpanel" id="panel-el-ui" aria-labelledby="tab-el-ui" hidden>
                 <!-- Set data-preview-ready="true" after uploading assets/image/showcase-elearning.png -->
@@ -336,7 +241,9 @@
                     <code>assets/image/showcase-elearning.png</code>
                   </div>
                 </div>
-                <p class="panel-caption">Visual preview only; commercial source code remains private.</p>
+                <div class="panel-footer">
+                  <p class="panel-caption">Visual preview only; commercial source code remains private.</p>
+                </div>
               </div>
             </div>
           </article>
@@ -452,6 +359,59 @@
           });
         });
       });
+
+      // Official draw.io viewer loader (fetches local .drawio XML sources then renders via viewer-static.min.js)
+      var stages = Array.prototype.slice.call(document.querySelectorAll('[data-drawio-src]'));
+      if (stages.length > 0) {
+        Promise.all(stages.map(function (stage) {
+          var src = stage.getAttribute('data-drawio-src');
+          return fetch(src)
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.text();
+            })
+            .then(function (xml) {
+              var graph = document.createElement('div');
+              graph.className = 'mxgraph';
+              graph.style.maxWidth = '100%';
+              graph.style.border = '1px solid transparent';
+              graph.setAttribute('data-mxgraph', JSON.stringify({
+                highlight: '#1D4ED8',
+                nav: true,
+                resize: true,
+                center: true,
+                lightbox: 'open',
+                toolbar: 'zoom lightbox',
+                xml: xml
+              }));
+              stage.innerHTML = '';
+              stage.appendChild(graph);
+              return true;
+            })
+            .catch(function () {
+              stage.innerHTML = '<p class="drawio-status drawio-status--error">Could not load draw.io diagram. Use the download link below to inspect the .drawio file.</p>';
+              return false;
+            });
+        })).then(function (results) {
+          if (results.indexOf(true) === -1) return;
+          var viewerScript = document.createElement('script');
+          viewerScript.src = 'https://viewer.diagrams.net/js/viewer-static.min.js';
+          viewerScript.async = true;
+          viewerScript.onload = function () {
+            if (window.GraphViewer && typeof window.GraphViewer.processElements === 'function') {
+              window.GraphViewer.processElements();
+            }
+          };
+          viewerScript.onerror = function () {
+            stages.forEach(function (stage) {
+              if (!stage.querySelector('.geDiagramContainer')) {
+                stage.innerHTML = '<p class="drawio-status drawio-status--error">draw.io viewer CDN unavailable. Download the .drawio source file below to open locally.</p>';
+              }
+            });
+          };
+          document.body.appendChild(viewerScript);
+        });
+      }
 
       // Opt-in UI screenshot loader (zero 404 probes until data-preview-ready="true")
       document.querySelectorAll('[data-preview-ready="true"][data-preview-src]').forEach(function (frame) {
