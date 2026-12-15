@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T04:30:00.000Z" agent="Antigravity" version="24.7.0" type="device">
+  <diagram id="elearning-arch" name="Hybrid E-Learning Architecture">
+    <mxGraphModel dx="820" dy="460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="760" pageHeight="340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Payment Gateways -->
+        <mxCell id="grp_pay" value="Dual-Currency Payment Gateways" style="rounded=1;whiteSpace=wrap;fillColor=#F8F7F4;strokeColor=#C9C4B8;fontColor=#5C5B55;fontFamily=Helvetica;fontSize=11;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="24" width="194" height="206" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_midtrans" value="Midtrans Snap (IDR)&#xa;QRIS / Virtual Account&#xa;Local e-Wallets" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C9C4B8;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="34" y="60" width="166" height="68" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_lemon" value="Lemon Squeezy (USD)&#xa;Global Card / PayPal&#xa;Apple Pay Checkout" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#C9C4B8;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="34" y="146" width="166" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Backend Core -->
+        <mxCell id="n_webhook" value="Webhook Gate&#xa;HMAC Signature Verify&#xa;Replay Protection&#xa;core/services.py" style="rounded=1;whiteSpace=wrap;fillColor=#EFF4FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1D4ED8;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="268" y="72" width="194" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Delivery & Community -->
+        <mxCell id="n_media" value="Course Content Delivery&#xa;Cloudinary HLS (.m3u8)&#xa;CloudPDF Paywall" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="524" y="42" width="214" height="74" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n_discord" value="Discord Community Sync&#xa;Discord REST API v10&#xa;Auto Premium Role Grant" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#161614;fontFamily=Helvetica;fontSize=11;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="524" y="144" width="214" height="74" as="geometry"/>
+        </mxCell>
+
+        <!-- Idempotency Footer Note -->
+        <mxCell id="n_idemp" value="PostgreSQL Transaction Layer: Idempotent enrollment service prevents duplicate access on webhook retries" style="rounded=1;whiteSpace=wrap;fillColor=#F8F7F4;strokeColor=#E4E1D8;fontColor=#484742;fontFamily=Helvetica;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="258" width="718" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_midtrans" target="n_webhook" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" source="n_lemon" target="n_webhook" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Verified" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#161614;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#161614;labelBackgroundColor=#FFFFFF;" edge="1" source="n_webhook" target="n_media" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Role Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#161614;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#161614;labelBackgroundColor=#FFFFFF;" edge="1" source="n_webhook" target="n_discord" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C9C4B8;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;" edge="1" source="n_webhook" target="n_idemp" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
